@@ -1,5 +1,12 @@
 # Welcome to the ft_services wiki!
 
+This page is still under construction :construction: 
+## Advice about how to start with this project
+
+1. Start building the databases MySQL, InfluDX (telegraf)
+2. Wordpress, PHPmyadmin, Grafana
+3. Nginx, ftps
+
 ## Basic commands
 
 ### minikube
@@ -7,22 +14,31 @@
 ```
 # Start
 minikube start
+
 # Display dashboard
 minikube dashboard
+
 # Stop minikube
 minikube stop
+
 # Display profile
 minikube profile <"profile's name">
+
 # Delete profile
 minikube delete -p <"profile's name">
+
 # List all params we can change
 minikube config
+
 # Display a list of global command-line options (applies to all commands)
 minikube options
+
 # List help options
 minikube <"command"> --help
+
 # Display current ip
 minikube ip
+
 # List available addons
 minikube addons list
 ```
@@ -33,33 +49,43 @@ minikube addons list
 ```
 # Display all (namespaces, pods, etc)
 kubectl get all
+
 # List the current namespaces in a cluster
 kubectl get namespaces
+
 # List current pods:
 kubectl get pods
+
 # List all pods in ps output format with more information (such as node name):
 kubectl get pods -o wide
+
 # List the current deployments:
 kubectl get deployments
+
 # List the current services:
 kubectl get services
+
 # List ingress:
 kubectl get ingress
+
 # Display events with changes
 kubectl get events -w
+
 # Allow to change between namespaces. Without the name, it will list all namespaces available.
 kubens <"namespace's name">
+
 # Display IPs
 kubectl get pod -o wide
-# Display log to see activity and if there are errors
-kubectl logs -f pod/telegraf-596d6fbbf8-gg6s9
 ```
 
 #### Create Namespace / POD / Deployment / Service / Ingress
 
+- From the terminal
+
 ```
 # Using command line (for namespace)
 kubectl create namespace <"namespace's name">
+
 #Using YALM or JSON file
 kubectl apply -f <"file name">
 ```
@@ -71,9 +97,13 @@ minikube addons enable ingress
 ```
 
 #### Delete Namespace / Pod / Deployment / Service
+
+- From the terminal
+
 ```
 # Using command line (namespace/ pod)
 kubectl delete namespace <"namespace's name">
+
 # Using YALM or JSON file and command line
 kubectl delete -f <"file name">
 ```
@@ -85,34 +115,35 @@ kubectl delete -f <"file name">
 ```
 # List the current pods in a cluster
 kubectl get pods
+
 # List the current deployment
 kubectl get deployments
+
 # List the deployment apps
 kubectl get deployments.apps
+
 # Display details about a pod/ service
 kubectl describe pod <"pod name">
 kubectl describe service <"service name">
-# Display pod's logs:
-kubectl logs -f <"file name">
+
+# Display logs to see activity and if there are errors
+kubectl logs -f <"e.g. pod name">
 ```
 
 #### Access to PODs
 ```
 # Using command line
 kubectl exec -it <"pod's name"> -- /bin/bash
+
 # Check which the Operating System is (inside the pod) 
 cat /etc/*release
+
 # List the available hosts(inside the pod)
 cat /etc/hosts
+
 # Display conexion between two pods (inside the pod; before you had to create a service)
 ping mariadb-service
-#Kubernetes has a intern DNS, for that reason is able to resolve conexion between pods.
-```
-
-#### Create a Service
-```
-#Using YALM or JSON file
-kubectl apply -f <"file name">
+#Kubernetes has a intern DNS, for that reason is able to resolve connexion between pods.
 ```
 
 ### Run on Windows
@@ -123,17 +154,11 @@ Using the docker motor inside the minikube
 ```
 minikube docker-env
 ```
-2. Check what do you need to run
+2. To point your shell to minikube's docker-daemon, run:
 ```
-# To point your shell to minikube's docker-daemon, run:
-# & minikube -p minikube docker-env | Invoke-Expression
+minikube -p minikube docker-env | Invoke-Expression
 ```
 ----
-## How to start with this project - Advice
-
-1. Start with the data bases MySQL, InfluDX (telegraf)
-2. Wordpress, PHPmyadmin, Grafana
-3. Ngnix, ftps
 
 ## Useful links
 
