@@ -1,11 +1,23 @@
 # Welcome to the ft_services wiki!
 
-This page is still under construction :construction: 
+This page is still under construction :construction:
+
 ## Advice about how to start with this project
 
 1. Start building the databases MySQL, InfluDX (telegraf)
 2. Wordpress, PHPmyadmin, Grafana
 3. Nginx, ftps
+
+## Before start
+
+A developer’s first interaction with Kubernetes is usually on a laptop, often with **Minikube**. Using Minikube, a single-node Kubernetes “cluster” can be deployed on locally as a virtual machine. Minikube supports a variety of different operating systems (OSX, Linux, and Windows) and Hypervisors (Virtualbox, VMware Fusion, KVM, xhyve, and Hyper-V).
+The following figure provides some details on setup with Minikube on a single host. 
+
+<p align="center"><img src="https://github.com/ingdicath/images_md/blob/main/minikube.png" width="50%" height="50%"></p>
+
+[Image source](https://platform9.com/docs/deploy-kubernetes-the-ultimate-guide/)
+
+
 
 ## Basic commands
 
@@ -45,7 +57,7 @@ minikube addons list
 
 ### kubectl
 
-:warning: Before start using this commands, be sure minikube is running.
+:warning: Before start using these commands, be sure minikube is running.
 ```
 # Display all (namespaces, pods, etc)
 kubectl get all
@@ -65,20 +77,17 @@ kubectl get deployments
 # List the current services:
 kubectl get services
 
-# List ingress:
-kubectl get ingress
-
 # Display events with changes
 kubectl get events -w
 
-# Allow to change between namespaces. Without the name, it will list all namespaces available.
+# Allow changing between namespaces. Without the name, it will list all namespaces available.
 kubens <"namespace's name">
 
 # Display IPs
 kubectl get pod -o wide
 ```
 
-#### Create Namespace / POD / Deployment / Service / Ingress
+#### Create Namespace / POD / Deployment / Service
 
 - From the terminal
 
@@ -87,14 +96,10 @@ kubectl get pod -o wide
 kubectl create namespace <"namespace's name">
 
 #Using YALM or JSON file
-kubectl apply -f <"file name">
+kubectl apply -f <"filename">
 ```
-- From Dashboard on webpage (Except Ingress)
+- From Dashboard on a webpage
 
-:warning: For Ingress, it's important to allow an addon
-```
-minikube addons enable ingress
-```
 
 #### Delete Namespace / Pod / Deployment / Service
 
@@ -105,9 +110,9 @@ minikube addons enable ingress
 kubectl delete namespace <"namespace's name">
 
 # Using YALM or JSON file and command line
-kubectl delete -f <"file name">
+kubectl delete -f <"filename">
 ```
-- From Dashboard on webpage
+- From Dashboard on a webpage
 
 
 #### PODs/ Deployment details
@@ -141,11 +146,16 @@ cat /etc/*release
 # List the available hosts(inside the pod)
 cat /etc/hosts
 
-# Display conexion between two pods (inside the pod; before you had to create a service)
+# Display connection between two pods (inside the pod; before you had to create a service)
 ping mariadb-service
-#Kubernetes has a intern DNS, for that reason is able to resolve connexion between pods.
+#Kubernetes has an intern DNS, for that reason is able to resolve the connection between pods.
 ```
 
+### To check to see what was running on port
+```
+netstat -tulpn
+```
+ 
 ### Run on Windows
 
 Using the docker motor inside the minikube
@@ -158,32 +168,68 @@ minikube docker-env
 ```
 minikube -p minikube docker-env | Invoke-Expression
 ```
+---
+## Concepts
+
+Kubernetes is an orchestrator for microservice apps
+
+- **Masters**: there are in charge
+- **Nodes**: are minions, they are doing the work
+We've got the code, and we containerize it. And, we define it in an object call a deployment, then we write it up and define it in a YAML file. Then we give the file to K8s on the master, and the master looks at the file and deploys the app on the cluster.
+
+### Namespaces
+Kubernetes supports multiple virtual clusters backed by the same physical cluster. 
+These virtual clusters are called namespaces.
+
+##### When to Use Multiple Namespaces 
+Namespaces are intended for use in environments with many users spread across multiple teams, or projects. 
+For clusters with a few to tens of users, you should not need to create or think about namespaces at all.
+
+### Pod
+- A Pod is a group of one or more containers, with shared storage and network resources, and a specification for how to run the containers.
+- Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.
+- Pod is the minimum unit of work.
+- Kubernetes Pods are created and destroyed to match the state of your cluster. Pods are nonpermanent resources.
+- **ReplicaSets** create and destroy **Pods** dynamically
+- Kubernetes run containers always inside of pods.
+- A container without a pod in Kubernetes is a naked container.
+
+### Deployment
+A Deployment provides declarative updates for Pods and ReplicaSets.
+
+### Services
+A Service is an abstraction that defines a logical set of Pods and a policy by which to access them (sometimes this pattern is called a micro-service). The set of Pods targeted by a Service is usually determined by a selector.
+Es el punto de entrada, siempre es fijo.
+
 ----
 
 ## Useful links
 
+### Kubernetes
 - [Kubernetes overview](https://www.youtube.com/watch?v=7bA0gTroJjw)
 - [Kubernetes tutorial (in Spanish) -  Iñigo Serrano](https://www.youtube.com/playlist?list=PLrb1e2Mp6N_uJSNsV-7SqLFaBdImJsI5x)
 - [Kubernetes explained in 15 min](https://www.youtube.com/watch?v=VnvRFRk_51k&amp%3Bindex=1)
-- [Readness and liveness in Kubernetes](https://medium.com/@AADota/kubernetes-liveness-and-readiness-probes-difference-1b659c369e17)
-- [MetalLB installation no cloud](https://medium.com/faun/metallb-configuration-in-minikube-to-enable-kubernetes-service-of-type-loadbalancer-9559739787df)
-- [MetalLB installation](https://metallb.universe.tf/installation/)
-- [MetalLB IP Address Sharing](https://metallb.universe.tf/usage/)
-- [MetalLB yaml](https://metallb.universe.tf/configuration/)
-- [Install brew without sudo](https://stackoverflow.com/questions/35775102/how-to-install-homebrew-packages-locally)
-- [Setup profile](https://superuser.com/questions/187639/zsh-not-hitting-profile)
-- [Adding username in Linux](https://linux.die.net/man/8/adduser)
-- [Understanding how uid and gid work in Docker containers](https://medium.com/@mccode/understanding-how-uid-and-gid-work-in-docker-containers-c37a01d01cf)
-- [Explanation about certificates](https://www.shellhacks.com/create-csr-openssl-without-prompt-non-interactive/)
-- [About OpenSSH authentication - Needed for previous project versions](http://www.manpagez.com/man/1/ssh-keygen/)
-- [How To Install Nginx web server on Alpine Linux](https://www.cyberciti.biz/faq/how-to-install-nginx-web-server-on-alpine-linux/)
-
-- [Alpine packages](https://pkgs.alpinelinux.org/packages)
-- [Advantages of --no cache](https://stackoverflow.com/questions/49118579/alpine-dockerfile-advantages-of-no-cache-vs-rm-var-cache-apk/49119046)
-
-### yaml
+- [Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]](https://www.youtube.com/watch?v=X48VuDVv0do)
 - [yaml files examples](https://kubernetes.io/docs/concepts/services-networking/connect-applications-service/)
 
+### MetalLB
+- [MetalLB installation](https://metallb.universe.tf/installation/)
+- [MetalLB installation no cloud](https://medium.com/faun/metallb-configuration-in-minikube-to-enable-kubernetes-service-of-type-loadbalancer-9559739787df)
+- [MetalLB IP Address Sharing](https://metallb.universe.tf/usage/)
+- [MetalLB yaml](https://metallb.universe.tf/configuration/)
+
+### Alpine
+- [Alpine packages](https://pkgs.alpinelinux.org/packages)
+- [How To Install Nginx web server on Alpine Linux](https://www.cyberciti.biz/faq/how-to-install-nginx-web-server-on-alpine-linux/)
+
+### telegraf
+- [Download telegraf for Alpine](https://github.com/influxdata/telegraf/releases)
+- [Configuration github](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md)
+- [Downloads influxdb, telegraf](https://portal.influxdata.com/downloads/)
+- [Configuring Telegraf](https://docs.influxdata.com/telegraf/v1.15/administration/configuration/)
+- [Set Up Telegraf, InfluxDB, & Grafana on Kubernetes](https://blog.gojekengineering.com/diy-set-up-telegraf-influxdb-grafana-on-kubernetes-d55e32f8ce48)
+
+:neckbeard::neckbeard::neckbeard::neckbeard:
 
 ### VSFTPD (Very Secure File Transfer Protocol Daemon)
 - [vsftpd.conf(5) - Linux man page](https://linux.die.net/man/5/vsftpd.conf)
@@ -194,14 +240,6 @@ minikube -p minikube docker-env | Invoke-Expression
 - [vsftpd.conf reference](https://github.com/epoweripione/docker-vsftpd-alpine/blob/master/vsftpd.conf)
 - [FTP over SSL Clients (FTPS)](https://studentclearinghouse.info/ftphelp/knowledge-base/configuring-your-firewall-settings/#ssl)
 
-### telegraf
-- [Download telegraf for Alpine](https://github.com/influxdata/telegraf/releases)
-- [Configuring Telegraf](https://docs.influxdata.com/telegraf/v1.15/administration/configuration/)
-- [Configuration github](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md)
-- [Set Up Telegraf, InfluxDB, & Grafana on Kubernetes](https://blog.gojekengineering.com/diy-set-up-telegraf-influxdb-grafana-on-kubernetes-d55e32f8ce48)
-- [telegraf for Alpine](https://dl-cdn.alpinelinux.org/alpine/edge/community/)
-- [Downloads influxdb, telegraf](https://portal.influxdata.com/downloads/)
-
 ### Grafana
 - [Configuration](https://grafana.com/docs/grafana/latest/administration/configuration/)
 - [Dashboards](https://grafana.com/docs/grafana/latest/administration/provisioning/#dashboards)
@@ -210,8 +248,15 @@ minikube -p minikube docker-env | Invoke-Expression
 - https://github.com/grafana/grafana/blob/master/packaging/docker/Dockerfile
 - https://github.com/grafana/grafana/blob/master/Dockerfile
 
-### 
+### Others
 - [Set up localhost windows](https://stackoverflow.com/questions/42866013/docker-toolbox-localhost-not-working/45822356#45822356)
+- [Install brew without sudo](https://stackoverflow.com/questions/35775102/how-to-install-homebrew-packages-locally)
+- :neckbeard:[Setup profile](https://superuser.com/questions/187639/zsh-not-hitting-profile)
+- [Adding username in Linux](https://linux.die.net/man/8/adduser)
+- [Advantages of --no cache](https://stackoverflow.com/questions/49118579/alpine-dockerfile-advantages-of-no-cache-vs-rm-var-cache-apk/49119046)
+- [Explanation about certificates](https://www.shellhacks.com/create-csr-openssl-without-prompt-non-interactive/)
+- :neckbeard:[Understanding how uid and gid work in Docker containers](https://medium.com/@mccode/understanding-how-uid-and-gid-work-in-docker-containers-c37a01d01cf)
+
 
 ### mysql
 - [Expose port](https://kinsta.com/knowledgebase/mysql-port/)
@@ -234,61 +279,3 @@ minikube -p minikube docker-env | Invoke-Expression
 ### Reverse Proxy
 - [Qué es un 'Reverse Proxy'](https://www.blai.blog/2018/07/que-es-un-reverse-proxy.html)
 
-## Concepts
-
-### Namespaces
-Kubernetes supports multiple virtual clusters backed by the same physical cluster. 
-These virtual clusters are called namespaces.
-
-##### When to Use Multiple Namespaces 
-Namespaces are intended for use in environments with many users spread across multiple teams, or projects. 
-For clusters with a few to tens of users, you should not need to create or think about namespaces at all.
-
-### Pod
-- Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.
-- Pod is like a container.
-- Pod is the minimun unit of work.
-- A Pod is a group of one or more containers, with shared storage and network resources, and a specification for how to run the containers.
-
-### Deployment
-
-A Deployment provides declarative updates for Pods and ReplicaSets.
-
-
-### Services
-
-- Kubernetes Pods are created and destroyed to match the state of your cluster. Pods are nonpermanent resources.
-- **ReplicaSets** create and destroy **Pods** dynamically 
-
-A Service is an abstraction which defines a logical set of Pods and a policy by which to access them (sometimes this pattern is called a micro-service). The set of Pods targeted by a Service is usually determined by a selector.
-Es el punto de entrada, siempre es fijo.
-
-
-
-
-
-
-Kubernetes is an orchestrator for microservice apps
-
-- **Masters**: there are in charge
-- **Nodes**: are minions, they are doing the work
-We've got the code, and we containerize it. And, we define it in an object call a deployment, then we write it up and define in a YAML file.
-
-Then we give the file to K8s on the master, and the master looks at the file and deploys the app on the cluster. 
-
-
-
-
-### PODS
-
-- Kubernetes run containers always inside of pods.
-- A container without a pod in Kubernetes is a naked container.
-- Pods can have multiple containers (advanced use-case)
-- Pod is a ring-fenced (cercado) environment to run containers. Itself doesn't run anything. It can have 1) Network stack, 2) Kernel namespaces, etc,  n containers.
-- All containerss in pod share the pod environment
-
-### To check to see what was running on port
-```
-netstat -tulpn
-```
- 
