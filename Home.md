@@ -263,25 +263,7 @@ A Deployment provides declarative updates for Pods and ReplicaSets.
 A Service is an abstraction which defines a logical set of Pods and a policy by which to access them (sometimes this pattern is called a micro-service). The set of Pods targeted by a Service is usually determined by a selector.
 Es el punto de entrada, siempre es fijo.
 
-### Ingress
 
-Ingress exposes HTTP and HTTPS routes from outside the cluster to services within the cluster. Traffic routing is controlled by rules defined on the Ingress resource.
-
-							Internet
-							    |
-							[Ingress]
-							----|----
-							[Services]
-
-### Liveness and Readiness Probes (No required for the project)
-
-**Readiness** probes are designed to let Kubernetes know when the app is ready to serve traffic. Kubernetes makes sure the readiness probe passes before allowing a service to send traffic to the pod. If a readiness probe starts to fail, Kubernetes stops sending traffic to the pod until it passes.
-
-Kubernetes uses **readiness probes** to decide when the container is available for accepting traffic. The readiness probe is used to control which pods are used as the backends for a service. A pod is considered ready when all of its containers are ready. If a pod is not ready, it is removed from service load balancers. For example, if a container loads a large cache at startup and takes minutes to start, you do not want to send requests to this container until it is ready, or the requests will fail—you want to route requests to other pods, which are capable of servicing requests.
-_Una vez levantado el servicio, si esta en disposicion de aceptar o no peticiones._
-
-Kubernetes uses **liveness probes** to know when to restart a container. If a container is unresponsive—perhaps the application is deadlocked due to a multi-threading defect—restarting the container can make the application more available, despite the defect. It certainly beats paging someone in the middle of the night to restart a container.
-_Para saber si esta levantado el servicio_
 
 
 
@@ -294,27 +276,8 @@ We've got the code, and we containerize it. And, we define it in an object call 
 
 Then we give the file to K8s on the master, and the master looks at the file and deploys the app on the cluster. 
 
-### MASTERS
-- :warning: Don't run user workloads on Master
-- API server:  It's our front‑end into the master or the control plane.
-	Kubernetes API server: main part of Master.
 
 
-### NODES
-
-#### Kubelet -> Main Kubernetes agent
-- The kubelet is the primary "node agent" that runs on each node.
-- Registers node with cluster
-- Watches apiserver
-- Instantiates pods
-- Reports back to master
-- Exposes endpoint on :10255
-
-If a pod fails on a node, the kubelet is not resposible for restarting it or finding another node  for it to run. It simply reports the state back to the master. 
-
-### Declarative model & Desired State
-
-Kubernetes operates in a declarative model. This means we give the API server manifest files that describe how we want the cluster to look and feel. YAML or JSON
 
 ### PODS
 
