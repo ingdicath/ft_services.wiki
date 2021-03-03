@@ -211,6 +211,7 @@ Es el punto de entrada, siempre es fijo.
 - [Kubernetes explained in 15 min](https://www.youtube.com/watch?v=VnvRFRk_51k&amp%3Bindex=1)
 - [Kubernetes Tutorial for Beginners [FULL COURSE in 4 Hours]](https://www.youtube.com/watch?v=X48VuDVv0do)
 - [yaml files examples](https://kubernetes.io/docs/concepts/services-networking/connect-applications-service/)
+- [Kubernetes Overview](https://codeanit.com/blog/kubernetes-overview)
 
 ### MetalLB
 - [MetalLB installation](https://metallb.universe.tf/installation/)
@@ -256,14 +257,13 @@ Es el punto de entrada, siempre es fijo.
 - [Advantages of --no cache](https://stackoverflow.com/questions/49118579/alpine-dockerfile-advantages-of-no-cache-vs-rm-var-cache-apk/49119046)
 - [Explanation about certificates](https://www.shellhacks.com/create-csr-openssl-without-prompt-non-interactive/)
 - :neckbeard:[Understanding how uid and gid work in Docker containers](https://medium.com/@mccode/understanding-how-uid-and-gid-work-in-docker-containers-c37a01d01cf)
+- Windows local ip 192.168.99.100
 
-
-### mysql
+### Mysql
 - [Expose port](https://kinsta.com/knowledgebase/mysql-port/)
 - [MySQL Port Reference Tables](https://dev.mysql.com/doc/mysql-port-reference/en/mysql-ports-reference-tables.html)
-- Docker windows local ip 192.168.99.100
 
-### wordpress
+### Wordpress
 - [Editing wp-config-php](https://wordpress.org/support/article/editing-wp-config-php/)
 
 ### PHP
